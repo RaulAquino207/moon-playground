@@ -1,0 +1,16 @@
+# https://moonrepo.dev/docs/config/toolchain
+$schema: './cache/schemas/toolchain.json'
+
+# extends: './shared/toolchain.yml'
+
+node:
+  # version: '20.0.0'
+  packageManager: 'npm'
+  npm: {}
+  addEnginesConstraint: true
+  dedupeOnLockfileChange: true
+  # dependencyVersionFormat: 'workspace'
+  inferTasksFromScripts: true
+  # rootPackageOnly: true
+  syncProjectWorkspaceDependencies: true
+  # syncVersionManagerConfig: 'nvm'

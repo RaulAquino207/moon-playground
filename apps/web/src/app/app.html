@@ -1,0 +1,39 @@
+<main class="page">
+  <section class="card">
+    <h1>SSE Playground</h1>
+    <p>API: <code>{{ apiBase }}</code></p>
+    <p>SSE Status: <strong>{{ sseStatus() }}</strong></p>
+    <p>Health: <strong>{{ healthStatus() }}</strong></p>
+    @if (lastPing()) {
+      <p>Last ping: {{ lastPing() }}</p>
+    }
+
+    <div class="actions">
+      <button type="button" (click)="checkHealth()">Health</button>
+      @if (sseStatus() === 'disconnected') {
+        <button type="button" (click)="connect()">Connect SSE</button>
+      }
+      @if (sseStatus() === 'connected') {
+        <button type="button" (click)="disconnect()">Disconnect</button>
+      }
+      <button type="button" (click)="sendPing()">Send ping</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Received events</h2>
+    @if (events().length === 0) {
+      <p>No events yet.</p>
+    } @else {
+      <ul>
+        @for (event of events(); track event.id) {
+          <li>
+            <strong>#{{ event.id }}</strong>
+            <span>{{ event.message }}</span>
+            <code>{{ event.timestamp }}</code>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>

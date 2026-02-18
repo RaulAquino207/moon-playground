@@ -1,0 +1,40 @@
+
+# moon
+.moon/cache
+.moon/docker
+
+# dependencies
+node_modules/
+apps/*/node_modules/
+packages/*/node_modules/
+
+# nest (apps/api)
+apps/api/dist/
+apps/api/coverage/
+apps/api/.env
+apps/api/.env.*
+!apps/api/.env.example
+
+# angular (apps/web)
+apps/web/dist/
+apps/web/.angular/
+apps/web/coverage/
+apps/web/.sass-cache/
+apps/web/.angular/cache/
+
+# env files (root)
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# system/editor
+.DS_Store
+Thumbs.db
+.idea/
